@@ -26,13 +26,24 @@ npm run db:setup   # runs prisma migrate + seeds
 npm run dev        # starts api on :3001 and web on :3000
 ```
 
+### The landing page (`/`)
+
+The screen you land on is a **starter smoke-test**, not a dashboard or part of the feature spec. It exists to confirm the API, React Query, and user-switcher are wired up correctly by listing the seeded services and bookings. Feel free to replace, repurpose, or delete it - we won't grade you on it.
+
 The user-switcher in the top-right of the web app lets you flip between "Business" and a few seeded clients via a `?as=` query param. That's how you simulate the two user perspectives - **no login required, do not build auth**.
 
-## The feature: Booking Waitlist
+## What you'll build: Booking Waitlist
 
 A salon's calendar fills up. When a client tries to book a slot that's already taken, they should be able to **join a waitlist** for that time. The business can review the waitlist and convert an entry into a confirmed booking whenever they decide a slot is available.
 
 Think of how Fresha or Timely handle this.
+
+Your task is to create a few new flows which will:
+
+- Allow a client to book a service for an available timeslot, or select a timeslot to join the waitlist
+- Allow a client to view their waitlist items
+- Allow a business user to view a list of waitlist items
+- Allow a business to convert a waitlist item into a booking
 
 ### Client experience
 
@@ -51,7 +62,7 @@ Think of how Fresha or Timely handle this.
 
 - A Prisma model + migration for `WaitlistEntry` (status: `pending` | `fulfilled` | `cancelled`)
 - A NestJS module: controller + service + DTOs (create, list with filters, cancel, convert-to-booking)
-- Next.js pages/components for the three flows above
+- Next.js pages/components for the three flows above (client book, client waitlist, business waitlist)
 - Form validation, loading + empty states, basic responsive layout
 - At least **one** automated test you think is worth writing - your call on which layer. Explain _why_ you picked it in your README.
 
@@ -87,7 +98,7 @@ We're looking for **judgement**, not whether you wrote every character yourself.
 
 ## What to submit
 
-1. Push your work to a **private** GitHub repo and add `@<reviewer-handle>` as a collaborator
+1. Push your work to a **private** GitHub repo and add `@leightonkuchel` as a collaborator
 2. Reply to the email thread with:
    - The repo link
    - Rough hours spent
@@ -111,7 +122,7 @@ A quick tour so you can match style without guessing:
 - **DTOs** use `class-validator` + `class-transformer` and are decorated with `@ApiProperty()` for Swagger
 - **Frontend API calls** go through a typed `Fetcher` in `apps/web/src/services/`, wrapped in a `XxxService` namespace
 - **React Query** is used for all server state - use `useSafeQuery` / `useSafeMutation` wrappers, not the raw hooks
-- **Forms** use Formik + Zod via `withZodSchema()` and the wrappers in `apps/web/src/shared/ui/formik/`
+- **Forms** use Formik + Zod
 - **Styling** is Tailwind; conditional classes via `cn()` from `@/utils/cn`
 
 You don't need to follow every convention - but if you deviate, mention why in your README.
