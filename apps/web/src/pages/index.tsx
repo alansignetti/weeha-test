@@ -1,58 +1,51 @@
+import Link from "next/link";
+import { useRouter } from "next/router";
 import { Header } from "@/components/header";
-import { useSafeQuery } from "@/hooks/query/use-safe-query";
+import { Button } from "@/shared/ui/button";
 import { useCurrentUser } from "@/providers/user-provider";
-import { BookingService } from "@/services/booking-service";
-import { ServiceService } from "@/services/service-service";
 
 export default function HomePage() {
   const { user } = useCurrentUser();
-  const services = useSafeQuery({ queryKey: ["services"], queryFn: () => ServiceService.list() });
-  const bookings = useSafeQuery({ queryKey: ["bookings"], queryFn: () => BookingService.list() });
+  const router = useRouter();
 
   return (
     <div className="min-h-full">
       <Header />
-      <main className="mx-auto max-w-4xl space-y-8 p-6">
-        <section>
-          <h1 className="text-xl font-semibold">Starter smoke-test</h1>
-          <p className="mt-1 text-sm text-neutral-600">
-            Current user: <span className="font-mono">{user.kind === "business" ? "business" : user.clientId}</span>.
-            Switch using the dropdown in the header.
+      <main className="mx-auto max-w-3xl space-y-8 p-6">
+        <section className="rounded-xl border border-ink-line bg-white p-8 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wide text-salmon-110">Salon bookings demo</p>
+          <h1 className="mt-2 text-3xl font-semibold text-navy-130">
+            {user.kind === "business" ? "Manage your waitlist" : "Book a service, or join the waitlist"}
+          </h1>
+          <p className="mt-2 max-w-prose text-sm text-ink-muted">
+            {user.kind === "business"
+              ? "Review pending requests, see when slots free up, and convert entries into confirmed bookings."
+              : "Pick a service and time. If it's already booked, join the waitlist and we'll let you know if it frees up."}
           </p>
-          <p className="mt-1 text-sm text-neutral-600">
-            Read the <code className="rounded bg-neutral-100 px-1 py-0.5">README.md</code> at the repo root for the full
-            challenge brief. Then start building the Waitlist feature.
-          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {user.kind === "business" ? (
+              <Link href={{ pathname: "/business/waitlist", query: router.query }}>
+                <Button variant="primary">Open waitlist</Button>
+              </Link>
+            ) : (
+              <>
+                <Link href={{ pathname: "/book", query: router.query }}>
+                  <Button variant="primary">Book a service</Button>
+                </Link>
+                <Link href={{ pathname: "/my-waitlist", query: router.query }}>
+                  <Button variant="ghost">My waitlist</Button>
+                </Link>
+              </>
+            )}
+          </div>
         </section>
 
-        <section>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-neutral-500">Services</h2>
-          {services.isLoading && <p className="text-sm text-neutral-500">Loading…</p>}
-          <ul className="divide-y divide-neutral-200 rounded-md border border-neutral-200 bg-white">
-            {services.data?.map((s) => (
-              <li key={s.id} className="flex items-center justify-between px-4 py-3 text-sm">
-                <span>{s.name}</span>
-                <span className="text-neutral-500">
-                  {s.durationMinutes} min · ${(s.priceCents / 100).toFixed(2)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-neutral-500">Existing bookings</h2>
-          {bookings.isLoading && <p className="text-sm text-neutral-500">Loading…</p>}
-          <ul className="divide-y divide-neutral-200 rounded-md border border-neutral-200 bg-white">
-            {bookings.data?.map((b) => (
-              <li key={b.id} className="px-4 py-3 text-sm">
-                <div className="font-medium">{b.service.name}</div>
-                <div className="text-neutral-500">
-                  {new Date(b.startTime).toLocaleString()} · {b.client.name}
-                </div>
-              </li>
-            ))}
-          </ul>
+        <section className="text-sm text-ink-muted">
+          <p>
+            Use the <span className="font-medium text-ink">View as</span> selector in the header to switch between the
+            business and seeded clients. There is no real auth — the <code className="rounded bg-navy-10 px-1 py-0.5">?as=</code>{" "}
+            query param drives the current user.
+          </p>
         </section>
       </main>
     </div>

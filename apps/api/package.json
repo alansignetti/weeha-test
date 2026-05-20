@@ -11,7 +11,8 @@
     "start": "node dist/main",
     "lint": "eslint \"src/**/*.ts\" --max-warnings 0",
     "db:setup": "prisma generate && prisma migrate deploy && ts-node prisma/seed.ts",
-    "db:reset": "prisma migrate reset --force"
+    "db:reset": "prisma migrate reset --force",
+    "test": "vitest run"
   },
   "dependencies": {
     "@nestjs/common": "^10.3.0",
@@ -32,6 +33,7 @@
     "prisma": "^5.14.0",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
   }
 }

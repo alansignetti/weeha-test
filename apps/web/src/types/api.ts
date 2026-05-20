@@ -29,6 +29,22 @@ export type Booking = {
   updatedAt: string;
 };
 
+export type WaitlistStatus = "pending" | "fulfilled" | "cancelled";
+
+export type WaitlistEntry = {
+  id: string;
+  serviceId: string;
+  clientId: string;
+  startTime: string;
+  notes: string | null;
+  status: WaitlistStatus;
+  service: Service;
+  client: Client;
+  slotAvailable?: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
 export type ApiError = {
   statusCode: number;
   message: string | string[];

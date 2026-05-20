@@ -4,6 +4,7 @@ const prisma = new PrismaClient();
 
 async function main() {
   // Wipe in FK-safe order
+  await prisma.waitlistEntry.deleteMany();
   await prisma.booking.deleteMany();
   await prisma.client.deleteMany();
   await prisma.service.deleteMany();
@@ -57,8 +58,19 @@ async function main() {
     });
   }
 
+  const waitlist: Array<{ serviceId: string; clientId: string; startTime: Date; notes?: string }> = [
+    { serviceId: "svc-haircut", clientId: "client-jordan", startTime: at(0, 10), notes: "Anytime after lunch also works" },
+    { serviceId: "svc-haircut", clientId: "client-priya",  startTime: at(0, 10), notes: "Will take any cancellation" },
+    { serviceId: "svc-colour",  clientId: "client-priya",  startTime: at(0, 13) },
+    { serviceId: "svc-haircut", clientId: "client-priya",  startTime: at(1, 9) },
+  ];
+
+  for (const w of waitlist) {
+    await prisma.waitlistEntry.create({ data: w });
+  }
+
   // eslint-disable-next-line no-console
-  console.log(`Seeded ${services.length} services, ${clients.length} clients, ${bookings.length} bookings.`);
+  console.log(`Seeded ${services.length} services, ${clients.length} clients, ${bookings.length} bookings, ${waitlist.length} waitlist entries.`);
 }
 
 main()
