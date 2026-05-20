@@ -41,6 +41,7 @@ export default function BookPage() {
       toast.success("Booked!");
       queryClient.invalidateQueries({ queryKey: ["bookings"] });
       queryClient.invalidateQueries({ queryKey: ["waitlist"] });
+      router.push({ pathname: "/my-waitlist", query: router.query });
     },
   });
 

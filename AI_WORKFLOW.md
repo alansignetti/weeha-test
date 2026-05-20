@@ -28,6 +28,8 @@ In `waitlist.service.ts`, Claude left the `.filter` / `.map` callbacks un-annota
 
 Claude shipped the toast with sonner's defaults — auto-dismiss only, no way to close it sooner. I had to ask for click-to-dismiss.
 
+On `/book`, the waitlist-join flow redirected to `/my-waitlist` on success but the book-confirm flow didn't. Result: you'd click "Book this slot", get the success toast, the bookings query refetched, the slot was now correctly taken, and the form flipped to "Join waitlist" mode for the same slot you'd just booked. Looked broken. The fix was one line (mirror the redirect).
+
 A smaller miss: on the first `/book` snapshot, the user-provider rendered as "business" before Next.js's router had hydrated `?as=client-amelia`. Claude initially treated this as a bug rather than a known Pages-Router quirk — a second snapshot a moment later showed the correct state. Before shipping for real I'd want it to add a `router.isReady` guard in the user-provider.
 
 ## Representative prompt and the response
